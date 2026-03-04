@@ -1,0 +1,500 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* ^ * = TODAS AS TAGS */
+* {
+    /* ^ Resetando espaçamentos */
+    padding: 0;
+    margin: 0;
+    /* * Formato da caixa das tags */
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+/* ^ "Variáveis" no css (O nome formal é propriedade) */
+
+:root{
+    --cor-texto: #fff;
+    --cor-background: #000;
+    --cor-principal: #ffa343;
+    --titulo-font: 48px;
+    --subtitulo-font: 36px;
+    --texto-font: 18px;
+}
+
+body{
+    /* ^ Usando variável */
+    color: var(--cor-texto);
+    background-color: var(--cor-background);
+}
+
+header{
+    /* ^ Fica fixo na tela, mesmo que role para baixo */
+    position: fixed;
+    /* ^ Posicionando onde ficará fixo: */
+    /* ^ As propriedades "top, bottom, left, right"
+    ^ só são ativadas por conta do position fixed */
+    /* ?  top: 0; (Ficará 0 de distancia do topo) */
+    top: 0;
+    right: 0;
+    /* ^ Colocando acima de tudo */
+    z-index: 1000;
+    width: 100%;
+    /* background: transparent; */
+    /* ^ 27px na vertical e 8% na horizontal */
+    padding: 27px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.50s;
+}
+
+.logo{
+    font-size: var(--titulo-font);
+    color: var(--cor-texto);
+    font-weight: 700;
+    /* ^ remover sublinhado */
+    text-decoration: none;
+}
+/* ^ <span> é a palavra "BAR" */
+span{
+    color: var(--cor-principal);
+}
+
+.navbar{
+    display: flex;
+    list-style-type: none;
+}
+
+/* ^ 19/02/2026 */
+/* ^ Selecionando os <a> dentro do .navbar */
+.navbar a{
+    color: var(--cor-texto);
+    font-size: var(--texto-font);
+    /* ^ Espessura da font */
+    font-weight: 500;
+    /* ^ 15px vertical e 22px horizontal */
+    margin: 15px 22px;
+    transition: all 0.5s;
+    text-decoration: none;
+}
+/* ^ Ao passar o mouse sobre os <a> dentro do .navbar */
+.navbar a:hover{
+    color: var(--cor-principal);
+}
+/* ^ \/ É o painel a direita (redes sociais) dentro do <header> */
+.h-right{
+    display: flex;
+    /* ^  \/ Alinhamento vertical (Só é possível usar por termos colocado display flex  */
+    align-items: center;
+}
+/* ^ Editando os <a> mas só o PRIMEIRO (first-child) que é o que tem o texto "siga-nos" */
+.h-right a:first-child{
+    color: var(--cor-texto);
+    font-size: var(--texto-font);
+    margin-right: 20px;
+}
+
+.h-right a{
+    font-size: 20px;
+    color: var(--cor-texto);
+    margin-left: 5px;
+    text-decoration: none;
+    transition: all 0.5s;
+}
+/* ^ Ao passar o mouse sobre os <a> da direita */
+.h-right a:hover{
+    color: var(--cor-principal);
+    /* ^ Movimento vertical */
+    transform: translateY(-10px);
+}
+/* ^ Em todas as <section> */
+/* ^ padding e margin são propriedades "resumo"
+^ Pois o comum é colocar padding-right, ou padding-bottom
+^ ou margin-top, margin-left (especificando o lado)
+^ Quando você usa só "padding" ou "margin" é como um resumo. */
+section{
+    /* ^ 70px cima, 8% direita, 60px baixo, 8% esquerda */
+    padding: 70px 8% 60px;
+}
+/* ^ Em especifico na <section> da classe home */
+.home{
+    position: relative;
+    /* ^ Altura = 100% da tela inicial */
+    /* ^ viewport height (Altura visivel) */
+    /* ^ Duas unidades de medida flexiveis/relativo
+    ^ % (porcentagem) é relativo ao pai (A tag que ele está dentro)
+    ^ e vh/vw é SOBRE A TELAAAAA */
+    height: 100vh;
+    width: 100%;
+    /* ^ imagem de fundo. url == src */
+    /* ^ ../  -> (Saindo da pasta css) */
+    background-image: url("https://mir-s3-cdn-cf.behance.net/project_modules/hd/cca1e136569841.5720ffd3c7679.gif");
+    /* ^ \/ As propriedades abaixo são para configuração do bg-img */
+    background-size: cover;
+    background-position: bottom center;
+    /* ^ Ativando o flex (organizar itens dentro) */
+    display: flex;
+    /* ^  \/ posicionando os itens do flex */
+    align-items: center; /*^ Vertical*/
+    justify-content: flex-start; /*^ Horizontal*/
+}
+
+.home-text h5{
+    font-size: 36px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    text-transform: uppercase; /* * maiusculo */
+    /* ^ distancia entre letras */
+    letter-spacing: 6px;
+    color: var(--cor-principal);
+}
+/* ^O <h1> dentro do home-text */
+.home-text h1{
+    font-size: var(--titulo-font);
+    font-weight: 800;
+    line-height: 1.2; /* ^ altura da linha*/
+    margin-bottom: 20px;    
+}
+
+.home-text p{
+    font-size: var(--texto-font);
+    font-weight: 500;
+    line-height: 30px;
+    color: var(--cor-texto);
+    margin-bottom: 30px;
+}
+/* ^ O botão laranja "marque uma viagem"  */
+.btn{
+    padding: 13px 40px;
+    background-color: var(--cor-principal);
+    color: var(--cor-background);
+    font-size: 22px;
+    font-weight: 600;
+    /* ^ Borda transparente pois no hover ele vai ganhar cor */
+    border: 2px solid transparent;
+    text-decoration: none;
+    transition: all 0.5s;
+    /* ^ <a> geralmente são "inline" (objeto pequeno) - não tem muita liberdade */
+    /* ^ transformando em 'inline-block' ele se torna uma parte "bloco" e tem permissão de movimento */
+    display: inline-block;
+}
+
+.btn:hover{
+    /* ^ translateX - o quão vai se mover para direita */
+    transform: translateX(10px);
+    /* ^ Agora sim ele sai do transparente e vai para a cor */
+    border: 2px solid var(--cor-texto);
+    background-color: transparent;
+    color: var(--cor-texto);
+}
+
+.sticky{
+    background: transparent;
+    /* ^ Desfoque na caixa de menu */
+    backdrop-filter: blur(35px);
+}
+
+/* ^ 23-02-2026 2E */
+
+.galeria-content{
+    /* ^ Se o flex é organização para linhas ou colunas (1 dimensão)
+    ^ grid é para "tabelas" LINHAS E COLUNAS  */
+    display: grid;
+    /* ^ Fr = Fração
+    ^ Já que todos são 1, todos tem o mesmo tamanho!
+    ^ Se um deles fosse 2fr seria o dobro de tamanho do restante */
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    align-items: center; /* ? Alinhamento vertical */
+    text-align: center;
+    /* ^ Espaço entre os itens */
+    gap: 30px;
+
+}
+
+.row-img{
+    /* ^ Impede rolagem (pelo scroll) */
+    overflow: hidden;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto;
+    margin-bottom: 20px;
+    /*^ Já que a imagem é quadrada (100x100) se tornará um círculo perfeito*/
+    border-radius: 50%; 
+    cursor: pointer;
+}
+
+.row-img img{
+    /* ^ Mexendo no <img> ele ocupará 100% da altura do pai .row-img */
+    height: 100%;
+    display: block;
+    transition: all 0.5s;
+}
+
+.row-img img:hover{
+    /* ^ Seria 130% de aumento de tamanho */
+    transform: scale(1.3);
+}
+
+.galeria-content h4{
+    font-size: 22px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.5s;
+}
+
+.galeria-content h4:hover{
+    color: var(--cor-principal);
+}
+
+.ferias{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 90px;
+}
+
+.ferias-img img{
+    width: 100%;
+    height: auto; /* Altura centralizada */
+    border-radius: 15px;
+}
+/* ^ Editando o texto "Paris" */
+.ferias-texto h5{
+    font-size: 100px;
+    font-weight: 600;
+    color: var(--cor-principal);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 20px;
+}
+
+.ferias-texto h2{
+    font-size: var(--subtitulo-font);
+    font-weight: 800;
+    /* ^ Já que é um texto maior, podemos controlar a altura da linha*/
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+
+.ferias-texto p{
+    font-size: var(--texto-font);
+    font-weight: 500;
+    line-height: 30px;
+    /* ^ Cor com transparência */
+    color: #ffffffae;
+    margin-bottom: 30px;
+}
+
+/* ^ 24-02-2026 */
+
+.center-text{
+    text-align: center;
+}
+
+.center-text h2{
+    font-size: var(--subtitulo-font);
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.viagens-content{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    /* ^ Tanto no display flex quanto no display grid podemos usar 'align items' */
+    /* ^ align-itens = alinhamento vertical  */
+    align-items: center;
+}
+
+.box{
+    position: relative;
+}
+
+.box img{
+    /* ^ Esses % são sobre o espaço deles limitados dentro como filhos do .viagens-content que tem o display: grid sendo uma tabela. */
+    width: 500px;
+    height: 300px;
+    /* ^ Propriedade 'object-fit' é especial para filhos de display:grid
+    ? Eles vão cobrir (cover) todo o espaço da "célula" que ele pertence */
+    object-fit: cover;
+    border-radius: 10px;
+    /* ^ Filter é um efeito na imagem */
+    filter: brightness(70%);
+    transition: all 0.3s;
+    display: block;
+}
+
+.box h6{
+    /* ^ Position Absolute você posicional EM QUALQUER LUGAR.
+    ^ PORÉM ele sofre mudança se o pai dele é relativo */
+    position: absolute;
+    /* ^ Já que é absoluto podemos posicionar: */
+    left: 25px;
+    bottom: 95px;
+    font-size: 26px;
+    font-weight: 500;
+}
+
+.box h4{
+    position: absolute;
+    left: 25px;
+    bottom: 65px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.box img:hover{
+    filter: brightness(90%) hue-rotate(50deg);
+    transform: scale(1.04);
+    cursor: pointer;
+}
+
+.center-btn{
+    text-align: center;
+    font-size: 40px;
+}
+
+.cultura{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 90px;
+}
+
+.cultura-img img{
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+}
+.cultura-texto h5{
+    font-size: 48px;
+    font-weight: 600;
+    color: var(--cor-principal);
+    text-transform: uppercase;
+    /* ^ Espaço entre letras */
+    letter-spacing: 8px;
+    margin-bottom: 20px;
+}
+
+.cultura-texto h2{
+    font-size: var(--subtitulo-font);
+    font-weight: 800;
+    /* ^ line-height - altura da linha | 1.2 = 120% do normal */
+    line-height: 1.2;
+    margin-bottom: 25px;
+}
+
+.cultura-texto p{
+    font-size: var(--texto-font);
+    font-weight: 500;
+    line-height: 30px;
+    color: #FFFFFFAE;
+    margin-bottom: 30px;
+}
+
+/* ^ 25/02/2026 */
+
+.contato-content{
+    /* ^ organizar em modo tabela */
+    display: grid;
+    /* ^ 2 colunas */
+    grid-template-columns: 1fr 1fr;
+    /* ^ alinhados ao meio verticalmente */
+    align-items: center;
+    /* ^ espaço de 20px entre cada item */
+    gap: 20px;
+}
+
+.contato-texto h2{
+    font-size: var(--subtitulo-font);
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.contato-texto p{
+    font-size: var(--texto-font);
+    font-weight: 500;
+    color: #FFFFFFAE;
+}
+
+.contato-content form{
+    /* ^ Colocando grid no <form> vai organizar os filhos que são os dois <input> */
+    display: grid;
+    /* ^ A segunda coluna tem o tamanho de 40% da primeira */
+    grid-template-columns: 1fr 0.4fr;
+    gap: 10px;
+}
+
+/* ^ first-child - primeiro filho
+^ seria o primeiro <input> pois o segundo já tem ...*/
+/*^ estilo com a classe .btn*/
+.contato-content form input:first-child{
+    padding: 15px;
+    background-color: #202020;
+    color: var(--cor-texto);
+    font-size: var(--texto-font);
+    border-radius: 5px;
+}
+
+footer{
+    display: grid;
+    /* ^ Já que são 4 footer-box vamos colocar 4 colunas */
+    /* ^ repeat vai repetir 4 vezes o 1fr */
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+    gap: 20px;
+    margin-top: 50px;
+}
+
+.footer-box{
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-box h3{
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 15px;   
+}
+
+.footer-box a{
+    color:brown;
+    font-size: 16px;
+    margin-bottom: 4px;
+    text-decoration: none;
+    transition: all 0.5s;
+}
+
+.footer-box a:hover{
+    transform: translateX(-5px);
+    color: var(--cor-texto);
+}
+
+.social a{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 45px;
+    width: 45px;
+    background-color: black;
+    color: var(--cor-texto);
+    font-size: 32px;
+    border-radius: 50%;
+    margin-right: 8px;
+    transform: p.5s;
+}
+
+.social a:hover{
+    background-color: var(--cor-principal);
+    color: var(--cor-background);
+    transform: translateX(-5px);
+}
+
+
+
+
+
+
+
+
+
